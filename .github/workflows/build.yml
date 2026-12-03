@@ -576,7 +576,7 @@ jobs:
             CHANNEL_NOTE="Stable channel build from \`ghcr.io/ublue-os/bazzite-dx:stable\`. Built automatically when upstream changes are detected in Bazzite-DX Stable, linux-surface packages, or SDX Control Centre. This channel was formerly published as \`latest\`; it is now \`stable\` (hard rename)."
           elif [[ "${RELEASE_KIND}" == "testing" ]]; then
             TAG="testing"
-            DISPLAY_VERSION="${BAZZITE_VERSION}"
+            DISPLAY_VERSION="${BAZZITE_VERSION#testing-}"
             TITLE="Bazzite-SDX ${DISPLAY_VERSION} (Testing)"
             PRERELEASE=false
             PRIMARY_IMAGE="ghcr.io/nexgen-3d-printing/bazzite-sdx:testing"
