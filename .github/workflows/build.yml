@@ -578,14 +578,14 @@ jobs:
             TAG="testing"
             DISPLAY_VERSION="${BAZZITE_VERSION#testing-}"
             TITLE="Bazzite-SDX ${DISPLAY_VERSION} (Testing)"
-            PRERELEASE=false
+            PRERELEASE=true
             PRIMARY_IMAGE="ghcr.io/nexgen-3d-printing/bazzite-sdx:testing"
             CHANNEL_NOTE="Testing channel build from \`ghcr.io/ublue-os/bazzite-dx:testing\`. Built automatically when upstream changes are detected in Bazzite-DX Testing, linux-surface packages, or SDX Control Centre. Use for validation before relying on stable."
           elif [[ "${RELEASE_KIND}" == "unstable" ]]; then
             TAG="unstable"
             DISPLAY_VERSION="${BAZZITE_VERSION#unstable-}"
             TITLE="Bazzite-SDX ${DISPLAY_VERSION} (Unstable)"
-            PRERELEASE=false
+            PRERELEASE=true
             PRIMARY_IMAGE="ghcr.io/nexgen-3d-printing/bazzite-sdx:unstable"
             CHANNEL_NOTE="Manual unstable build from \`ghcr.io/ublue-os/bazzite-dx:unstable\`. Published only when explicitly triggered. Does not update \`stable\` or \`testing\`. Use for investigation; expect breakage."
           elif [[ "${RELEASE_KIND}" == "semver" ]]; then
@@ -680,7 +680,8 @@ jobs:
           } > /tmp/release-notes.md
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            # Delete and recreate so published_at refreshes and stale flags (e.g. prerelease) are cleared
+            # Delete and recreate so published_at refreshes and stale flags are cleared.
+            # Stable is the only non-prerelease channel, so GitHub auto-pins it as "Latest".
             gh release delete "$TAG" --yes 2>/dev/null || true
           fi
           if [[ "${PRERELEASE}" == "true" ]]; then
