@@ -583,7 +583,7 @@ jobs:
             CHANNEL_NOTE="Testing channel build from \`ghcr.io/ublue-os/bazzite-dx:testing\`. Built automatically when upstream changes are detected in Bazzite-DX Testing, linux-surface packages, or SDX Control Centre. Use for validation before relying on stable."
           elif [[ "${RELEASE_KIND}" == "unstable" ]]; then
             TAG="unstable"
-            DISPLAY_VERSION="${BAZZITE_VERSION}"
+            DISPLAY_VERSION="${BAZZITE_VERSION#unstable-}"
             TITLE="Bazzite-SDX ${DISPLAY_VERSION} (Unstable)"
             PRERELEASE=false
             PRIMARY_IMAGE="ghcr.io/nexgen-3d-printing/bazzite-sdx:unstable"
